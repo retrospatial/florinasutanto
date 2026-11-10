@@ -12,10 +12,12 @@
 	let currentIndex = $state(0);
 	let condition = $state('');
 	let temp = $state('');
-	const images = ['coffee.webp', 'concert.webp', 'apples.webp', 'beach.webp'].map((f, i) => ({
-		src: `/assets/images/me/${f}`,
-		alt: `Photo of me ${i + 1}`
-	}));
+	const images = ['coffee.webp', 'concert.webp', 'apples.webp', 'beach.webp', 'woods.webp'].map(
+		(f, i) => ({
+			src: `/assets/images/me/${f}`,
+			alt: `Photo of me ${i + 1}`
+		})
+	);
 
 	onMount(async () => {
 		const res = await fetch('/api/weather');

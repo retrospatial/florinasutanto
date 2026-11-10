@@ -1,6 +1,6 @@
 ---
 title: Colophon
-date_updated: 2026-08-15
+date_updated: 2026-11-03
 ---
 
 Hello! Welcome to my site. This space is meant to be a catch-all for me to showcase my professional portfolio, practice web design and development, experiment with graphics, post personal projects, and write about things I find interesting.
@@ -11,6 +11,7 @@ I imagine that everything here will constantly be in flux as my tastes and inter
 
 - [Sitemap](/sitemap)
 - [Changelog](/changelog)
+- [Cheatsheet](/cheatsheet)
 
 ## Stack
 
@@ -20,7 +21,7 @@ I write all of my content in one of two formats (sometimes together, but that te
 
 For the latter, I draft in Obsidian and publish through a headless CMS called [Sveltia CMS](https://sveltiacms.app/), which I learned about from [this blog post](https://aman.bh/blog/2025/sveltia-cms-is-golden). Since it's a Git-based CMS, publishing a post will automatically push the Markdown file (as well as any images) to my GitHub repo, which will in turn trigger an automatic deployment on Vercel. The UI looks nice and it's pretty easy to use. In theory this means that I shouldn't have to write or make edits in the bare `.md` files, but...weirdly I like using VSCode as a text editor, so sometimes I'll just rawdog posts straight in my repo, lol.
 
-I pay US$20/year to Squarespace for my domain, which is the only expense I spend to get this site on the internet. It comes with email forwarding (emails sent to hello@florinasutanto.com get forwarded to my personal email) as a nice bonus. In retrospect, I wish I hadn't gone with my full name as the domain to preserve some anonymity, but I don't want to break inbounding links to my site at this point.
+I pay US$12/year to Porkbun for my domain, which is the only expense I spend to get this site on the internet. It comes with email forwarding (emails sent to hello@florinasutanto.com get forwarded to my personal email) as a nice bonus. In retrospect, I wish I hadn't gone with my full name as the domain to preserve some anonymity, but I don't want to break inbounding links to my site at this point.
 
 ## Media
 

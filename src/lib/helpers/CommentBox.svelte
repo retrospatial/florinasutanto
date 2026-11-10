@@ -24,7 +24,7 @@
 			showing: 'Showing',
 			to: 'to',
 			website_label: 'Website (optional)',
-			email_label: 'Email',
+			email_label: 'Email (for replies)',
 			anonymous: 'Anonymous',
 			mod_label: '',
 			subscribe: 'Email Me Replies',
@@ -71,7 +71,7 @@
 			'/jread?page=' +
 			encodeURIComponent(l).replace('+', '%2B') +
 			'&mod=%241%24wq1rdBcg%247pXLI2Nftu0UD3pl.2vzg%2F' +
-			'&opts=17822&num=10&ts=1772734574904';
+			'&opts=17822&num=10&ts=1794278474055';
 		document.head.appendChild(s);
 
 		const box = document.getElementById('HCB_comment_box');
@@ -97,7 +97,7 @@
 	/>
 </svelte:head>
 
-<hr class="w-full mt-16 border-t-2 border-dotted border-orange" />
+<hr class="w-full mt-16 border-t-2 border-dotted border-lime" />
 
 <div id="HCB_comment_box" class="mt-8 h-auto!">Loading comments...</div>
 
@@ -161,6 +161,7 @@
 			/* inputs & textarea */
 			#hcb_form_name,
 			#hcb_form_website,
+			#hcb_form_email,
 			textarea {
 				background-color: var(--color-night);
 				border: 0.5px solid white;

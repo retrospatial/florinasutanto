@@ -5,6 +5,10 @@ title: Changelog
 <!-- - Added an [archive](/archive) page for previous site designs
  -->
 
+## 2026-10-13
+
+Added DNF'ed books to [bookshelf](/bookshelf).
+
 ## 2026-08-19
 
 - Nested the bookshelf, music, and concert pages under [media](/media)
