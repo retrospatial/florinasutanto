@@ -1,21 +1,20 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Image from '$lib/helpers/Image.svelte';
-	import { getCachedCover, setCachedCover } from '$lib/utils/lastfm-cache';
 
 	interface QueueEntry {
 		name: string;
 		artist: string;
 		playcount: number;
 		url: string;
+		image: string | null;
 	}
 
 	interface Track extends QueueEntry {
-		image: string | null;
 		previewUrl: string | null;
 	}
 
-	const QUEUE_KEY = 'lastfm-queue-v1';
+	const QUEUE_KEY = 'music-queue-v1';
 
 	let track = $state<Track | null>(null);
 	let audioEl = $state<HTMLAudioElement | null>(null);
@@ -43,7 +42,7 @@
 		} catch {}
 
 		if (!queue || queue.index >= queue.entries.length) {
-			const res = await fetch('/api/lastfm');
+			const res = await fetch('/api/music');
 			if (!res.ok) return null;
 			const entries: QueueEntry[] = (await res.json()).tracks ?? [];
 			if (!entries.length) return null;
@@ -59,17 +58,9 @@
 
 	async function fetchApi(path: string, entry: QueueEntry) {
 		const res = await fetch(
-			`/api/lastfm/${path}?track=${encodeURIComponent(entry.name)}&artist=${encodeURIComponent(entry.artist)}`
+			`/api/music/${path}?track=${encodeURIComponent(entry.name)}&artist=${encodeURIComponent(entry.artist)}`
 		);
 		return res.json();
-	}
-
-	async function getCover(entry: QueueEntry): Promise<string | null> {
-		const cached = getCachedCover(entry.name, entry.artist);
-		if (cached !== undefined) return cached;
-		const { image } = await fetchApi('covers', entry);
-		if (image !== null) setCachedCover(entry.name, entry.artist, image);
-		return image;
 	}
 
 	async function loadTrack() {
@@ -84,14 +75,13 @@
 
 			track = { ...entry, image: null, previewUrl: null };
 
-			// Fetch cover and preview in parallel
-			const [image, previewUrl] = await Promise.all([
-				getCover(entry).catch(() => null),
-				fetchApi('preview', entry)
-					.then((d) => d.previewUrl)
-					.catch(() => null)
-			]);
-			track = { ...entry, image, previewUrl };
+			// prioritize cover art from itunes, then cover art archive
+			const preview = await fetchApi('preview', entry).catch(() => null);
+			track = {
+				...entry,
+				image: preview?.image ?? entry.image ?? null,
+				previewUrl: preview?.previewUrl ?? null
+			};
 		} catch (err) {
 			console.error('Failed to load track:', err);
 		}
@@ -122,7 +112,7 @@
 	>
 		<Image
 			src="textures/plastic.png"
-						lightbox={false}
+			lightbox={false}
 			class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-80 pointer-events-none"
 			alt=""
 		/>
