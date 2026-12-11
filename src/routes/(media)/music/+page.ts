@@ -2,8 +2,9 @@ import page from './+page.yaml';
 
 export const prerender = true;
 
-export const load = () => {
+export const load = ({ data }) => {
 	return {
-		...page
+		...page,
+		...data
 	};
 };
