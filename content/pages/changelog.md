@@ -5,6 +5,14 @@ title: Changelog
 <!-- - Added an [archive](/archive) page for previous site designs
  -->
 
+## 2026-12-15
+
+Redesigned [music page](/music), redesigned music player, added burned CD covers.
+
+## 2026-12-04
+
+Switched music API from last.fm to ListenBrainz.
+
 ## 2026-10-13
 
 Added DNF'ed books to [bookshelf](/bookshelf).

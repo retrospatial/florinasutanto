@@ -71,15 +71,19 @@
 <Lightbox />
 
 <div class="app-shell min-h-screen flex flex-col">
-	<Nav />
+	{#if page.data.nav !== false}
+		<Nav />
+	{/if}
 
 	<main class="grow flex flex-col">
 		{#key pathname}
-			<div class="animation-fly-up grow flex flex-col">
+			<div class={['grow flex flex-col', page.data.flyUp !== false && 'animation-fly-up']}>
 				{@render children()}
 			</div>
 		{/key}
 	</main>
 
-	<Footer />
+	{#if page.data.footer !== false}
+		<Footer />
+	{/if}
 </div>

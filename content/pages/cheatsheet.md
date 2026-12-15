@@ -6,7 +6,7 @@ title: Cheatsheet
 
 ### Images
 
-#### All in a folder
+#### Batch
 
 ```bash
 mkdir -p webp
@@ -25,7 +25,7 @@ for f in *.{png,PNG}(N); do
 done
 ```
 
-#### By individual image
+#### Singles
 
 For regular 'scenery' images:
 
@@ -58,7 +58,7 @@ magick image.png -colorspace Gray -resize 800x -normalize \
 
 ### Videos
 
-#### All in a folder
+#### Batch
 
 ```bash
 for f in *.mp4; do
@@ -67,7 +67,7 @@ for f in *.mp4; do
 done
 ```
 
-#### By individual video
+#### Singles
 
 ```bash
 f=input.mp4
@@ -77,6 +77,23 @@ ffmpeg -i "$f" \
   "${f%.mp4}_temp.mp4" &&
   mv "${f%.mp4}_temp.mp4" "$f"
 ```
+
+## Burning CDs
+
+### From `.flac` Files
+
+- Batch convert files to `.alac` format
+
+```bash
+for x in *.flac; do
+  ffmpeg -i "$x" -c:v copy -c:a alac "${x%.flac}.m4a"
+done
+```
+
+- Load files to MusicBrainz Picard and scan to complete missing audio metadata
+- Load playlist to Apple Music
+- `Playlist -> Copy to Play Order` to save playlist order
+- Burn as Audio CD at 8x speed — make sure CD-Text is enabled
 
 ## Aside
 
