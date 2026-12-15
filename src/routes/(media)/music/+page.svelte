@@ -92,7 +92,7 @@
 				<Image
 					src="music/{selected.file}"
 					alt="Scan of {selected.mix.title}"
-					width={500}
+					width={640}
 					class="mix-cover"
 					lightbox={false}
 				/>
@@ -121,7 +121,7 @@
 	<div class="mt-auto pt-[calc(var(--cell)*2)]">
 		<footer class="grid-box site-footer text-night body-sm uppercase" {@attach snapBox}>
 			<p class="tab wide text-night body-sm uppercase"><span>thanks for visiting</span></p>
-			<nav class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+			<nav class="flex flex-wrap justify-center gap-x-6 gap-y-1">
 				{#each links as link (link.href)}
 					<a href={link.href} class="text-night body-sm no-link-decor hover:underline"
 						>{link.title}</a
@@ -136,7 +136,7 @@
 	<Image
 		src="music/{scan.file}"
 		alt="Scan of {scan.title}"
-		width={500}
+		width={640}
 		lightbox={!scan.mix}
 		class="block max-h-full min-h-0 max-w-full min-w-0 rounded-xs object-contain shadow-[0_1px_2px_rgb(0_0_0/0.5),0_6px_14px_rgb(0_0_0/0.35)]"
 	/>
