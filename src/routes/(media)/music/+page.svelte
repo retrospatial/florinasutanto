@@ -93,7 +93,7 @@
 					src="music/{selected.file}"
 					alt="Scan of {selected.mix.title}"
 					width={640}
-					class="mix-cover"
+					class="cd mix-cover"
 					lightbox={false}
 				/>
 				<ol class="tracklist text-night">
@@ -138,7 +138,7 @@
 		alt="Scan of {scan.title}"
 		width={640}
 		lightbox={!scan.mix}
-		class="block max-h-full min-h-0 max-w-full min-w-0 rounded-xs object-contain shadow-[0_1px_2px_rgb(0_0_0/0.5),0_6px_14px_rgb(0_0_0/0.35)]"
+		class="cd block max-h-full min-h-0 max-w-full min-w-0 object-contain"
 	/>
 {/snippet}
 
@@ -300,11 +300,17 @@
 		padding: var(--cell);
 		overflow-y: auto;
 	}
+	/* the CD case scans, in the grid and in the tracklist */
+	:is(.scans, .mix) :global(.cd) {
+		border-radius: 2px;
+		box-shadow:
+			0 1px 2px rgb(0 0 0 / 0.5),
+			0 6px 14px rgb(0 0 0 / 0.35);
+	}
 	.mix :global(.mix-cover) {
 		width: min(100%, 14rem);
 		height: auto;
 		justify-self: center;
-		border-radius: 2px;
 	}
 	.tracklist li {
 		display: flex;

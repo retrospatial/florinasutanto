@@ -19,6 +19,7 @@
 	let tracks = $state<Entry[]>([]);
 	let current = $state(-1);
 	let preview = $state<Preview | null>(null);
+	let failed = $state(false);
 
 	let audioEl = $state<HTMLAudioElement | null>(null);
 	let playing = $state(false);
@@ -78,14 +79,17 @@
 	onMount(async () => {
 		try {
 			const res = await fetch('/api/music');
-			if (!res.ok) return;
-			tracks = (await res.json()).tracks ?? [];
-			if (!tracks.length) return;
+			if (res.ok) tracks = (await res.json()).tracks ?? [];
+			if (!tracks.length) {
+				failed = true;
+				return;
+			}
 
 			order = shuffle(tracks.map((_, i) => i));
 			select(order[0], false);
 		} catch (err) {
 			console.error('Failed to load tracks:', err);
+			failed = true;
 		}
 	});
 
@@ -185,10 +189,13 @@
 			{/if}
 		{/snippet}
 	</div>
+{:else if failed}
+	<p class="text-night body-sm m-0 text-center uppercase">
+		sorry there's probably an error with this thing rn
+	</p>
 {/if}
 
 <style>
-	/* 5 grid squares on desktop, 3 at the smallest */
 	.cover {
 		flex-shrink: 0;
 		width: clamp(calc(var(--cell) * 3), 22vw, calc(var(--cell) * 5));
@@ -199,7 +206,6 @@
 		box-shadow: 2px 2px 0 black;
 	}
 
-	/* black-and-white track with a square playhead */
 	.progress {
 		position: relative;
 		flex: 1;
@@ -218,7 +224,6 @@
 		transform: translate(-50%, -50%);
 	}
 
-	/* pressable square buttons, one grid square each */
 	.btn {
 		display: grid;
 		place-items: center;
